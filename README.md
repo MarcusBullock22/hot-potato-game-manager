@@ -1,5 +1,7 @@
 # Hot Potato Game Manager
 
+[Open the Streamlit app](https://hot-potato-game-manager.streamlit.app/)
+
 A Streamlit app for managing a cumulative hot-potato elimination game.
 
 ## Included rules
