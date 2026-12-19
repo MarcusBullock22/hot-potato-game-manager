@@ -4,48 +4,19 @@
 
 A Streamlit app for managing a cumulative hot-potato elimination game.
 
-## Included rules
+The host tracks a fixed order of 2–25 players. Each elimination adds unique danger numbers without clearing earlier rounds. A matching roll eliminates the player. The final active player wins.
 
-- Supports 2–25 players.
-- Uses a configurable roll range from 1–999.
-- Generates a configurable number of unique initial hot-potato numbers.
-- Retains every prior hot-potato number throughout the game.
-- Adds configurable new unique numbers after each elimination.
-- Uses a fixed entry fee for all players.
-- Eliminated players remain in the pot.
-- Connectivity dropouts and removed/disqualified players are removed from the pot.
-- Automatically recalculates the total pot and 70% winner payout.
-- Maintains fixed player order in the player table.
-- Provides a copyable announcement containing only the newly generated numbers.
-- Keeps a complete game log.
-- Automatically declares the final active player the winner.
-- Allows in-game setting edits after a confirmation warning.
-- Exports the completed game record as JSON.
+## Local run
 
-## Run locally
+From the repository root in a Python 3.10+ virtual environment:
 
-1. Install Python 3.10 or newer.
-2. Open a terminal in this folder.
-3. Install dependencies:
-
-```bash
-pip install -r requirements.txt
+```sh
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
 ```
 
-4. Start the app:
+## Game state and settlement
 
-```bash
-streamlit run app.py
-```
+The roll range is configurable from 1 to 999. A round announcement lists only newly added numbers. The complete game log exports as JSON.
 
-Streamlit will open the app in your browser.
-
-## Run tests
-
-```bash
-python -m unittest test_game_logic.py
-```
-
-## Important payout behavior
-
-An eliminated player's entry stays in the pot. A player marked as a connectivity dropout or removed/disqualified is removed from the pot, so the pot and winner payout recalculate immediately.
+Eliminated players retain their contribution to the pot. Disconnects and disqualifications remove that contribution. The displayed winner payout is 70% of the remaining pot.
