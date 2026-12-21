@@ -1,8 +1,8 @@
-from decimal import Decimal
 import random
 import unittest
+from decimal import Decimal
 
-from game_logic import (
+from potato.rules import (
     DROPPED,
     ELIMINATED,
     REMOVED,

@@ -20,3 +20,7 @@ python -m streamlit run app.py
 The roll range is configurable from 1 to 999. A round announcement lists only newly added numbers. The complete game log exports as JSON.
 
 Eliminated players retain their contribution to the pot. Disconnects and disqualifications remove that contribution. The displayed winner payout is 70% of the remaining pot.
+
+## Code organization
+
+The Streamlit entry point selects [setup](potato/setup.py) or the [active round](potato/rounds.py). [Rules](potato/rules.py) have no UI dependency. Run `python -m unittest discover` for the [rules tests](tests/test_rules.py).
